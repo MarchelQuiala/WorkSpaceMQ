@@ -1,0 +1,63 @@
+@model BoutiqueElaph.Web.ViewModels.PagamentoViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Registrar Pagamento";
+    var totalVenda = (decimal)(ViewBag.TotalVenda ?? 0m);
+    var totalPago = (decimal)(ViewBag.TotalPago ?? 0m);
+    var saldo = (decimal)(ViewBag.Saldo ?? 0m);
+    var nomeCliente = ViewBag.NomeCliente as string ?? "";
+}
+
+<h2>Registrar Pagamento</h2>
+
+<div class="mb-3">
+    <strong>Cliente:</strong> @nomeCliente
+</div>
+
+<div class="mb-3">
+    <strong>Total da Venda:</strong> @totalVenda.ToString("C", CultureInfo.CreateSpecificCulture("pt-AO"))
+</div>
+
+<div class="mb-3">
+    <strong>Total Pago:</strong> @totalPago.ToString("C", CultureInfo.CreateSpecificCulture("pt-AO"))
+</div>
+
+<div class="mb-3">
+    <strong>Saldo Restante:</strong> @saldo.ToString("C", CultureInfo.CreateSpecificCulture("pt-AO"))
+</div>
+
+<form asp-action="Criar" method="post">
+    <input type="hidden" asp-for="VendaID" />
+
+    <div class="form-group">
+        <label asp-for="Metodo">Método de Pagamento</label>
+        <select asp-for="Metodo" class="form-control">
+            <option value="">-- Selecione --</option>
+            <option>Dinheiro</option>
+            <option>Transferência</option>
+            <option>Cartão</option>
+            <option>Cheque</option>
+        </select>
+        <span asp-validation-for="Metodo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Valor">Valor</label>
+        <input asp-for="Valor" class="form-control" step="0.01" min="0.01" />
+        <span asp-validation-for="Valor" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DataPagamento">Data do Pagamento</label>
+        <input asp-for="DataPagamento" type="date" class="form-control" />
+        <span asp-validation-for="DataPagamento" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Registrar Pagamento</button>
+    <a asp-controller="Venda" asp-action="Detalhes" asp-route-id="@Model.VendaID" class="btn btn-secondary mt-3">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,17 @@
+@model BoutiqueElaph.Dados.Fornecedor
+
+@{
+    ViewData["Title"] = "Excluir Fornecedor";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="alert alert-danger">
+    Tem certeza que deseja excluir o fornecedor <strong>@Model.Nome</strong>?
+</div>
+
+<form asp-action="Excluir" method="post">
+    <input type="hidden" asp-for="FornecedorID" />
+    <button type="submit" class="btn btn-danger">Sim, Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

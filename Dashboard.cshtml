@@ -1,0 +1,42 @@
+@model BoutiqueElaph.Web.Models.ProdutoDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard de Produtos";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total de Produtos</h5>
+                <p class="card-text">@Model.TotalProdutos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total de Categorias</h5>
+                <p class="card-text">@Model.TotalCategorias</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Produto Mais Recente</h5>
+                <p class="card-text">@Model.ProdutoMaisRecente?.Nome ?? "Nenhum"</p>
+                <p class="card-text small">Estoque: @Model.ProdutoMaisRecente?.Estoque ?? 0</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a class="btn btn-primary" href="/Produtos/Criar">Cadastrar Novo Produto</a>
+    <a class="btn btn-secondary" href="/Produtos">Ver Todos os Produtos</a>
+</div>

@@ -1,0 +1,27 @@
+@model IEnumerable<BoutiqueElaph.Web.ViewModels.PagamentoViewModel>
+@using System.Globalization
+
+<h2>Pagamentos da Venda #@ViewBag.VendaID</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Método</th>
+            <th>Valor</th>
+            <th>Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var p in Model)
+        {
+            <tr>
+                <td>@p.Metodo</td>
+                <td>@p.Valor.ToString("C", CultureInfo.CreateSpecificCulture("pt-AO"))</td>
+                <td>@p.DataPagamento.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Criar" asp-route-vendaId="@ViewBag.VendaID" class="btn btn-primary">Novo Pagamento</a>
+<a asp-controller="Venda" asp-action="Index" class="btn btn-secondary">Voltar</a>

@@ -1,0 +1,34 @@
+@model BoutiqueElaph.Web.ViewModels.CompraViewModel
+@using System.Globalization
+
+<h1>Detalhes da Compra #@Model.CompraID</h1>
+
+<p><strong>Fornecedor:</strong> @Model.NomeFornecedor</p>
+<p><strong>Data:</strong> @Model.DataCompra.ToString("dd/MM/yyyy")</p>
+<p><strong>Status:</strong> @Model.Status</p>
+
+<h3>Itens da Compra</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Preço Unitário</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model.Itens)
+        {
+            <tr>
+                <td>@item.NomeProduto</td>
+                <td>@item.Quantidade</td>
+                <td>@item.PrecoUnitario.ToString("C", CultureInfo.CreateSpecificCulture("pt-AO"))</td>
+                <td>@(item.Quantidade * item.PrecoUnitario)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Voltar</a>
+

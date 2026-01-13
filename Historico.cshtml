@@ -1,0 +1,27 @@
+@model List<BoutiqueElaph.Web.ViewModels.EstoqueMovimentoViewModel>
+
+<h2>Movimentos de Estoque</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Produto</th>
+            <th>Tipo</th>
+            <th>Quantidade</th>
+            <th>Origem</th>
+            <th>Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var mov in Model)
+        {
+            <tr>
+                <td>@mov.NomeProduto</td>
+                <td>@mov.Tipo</td>
+                <td>@mov.Quantidade</td>
+                <td>@mov.Origem</td>
+                <td>@mov.DataMovimento.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary mt-3">Voltar</a>
