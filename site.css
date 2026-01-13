@@ -1,0 +1,240 @@
+/* ================= Hero Section ================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../images/txs.jpg'); /* caminho da imagem */
+    background-size: cover;     /* cobre toda a div */
+    background-position: center;/* centraliza a imagem */
+    height: 600px;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5); /* sombra escura para o texto aparecer */
+    z-index: 1;
+}
+
+.hero-text {
+    position: relative;
+    font-size: 3rem;
+    font-weight: bold;
+    z-index: 2;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+
+/* ================= Responsividade Hero ================= */
+@media (max-width: 768px) {
+    .hero {
+        height: 400px;
+    }
+    .hero-text {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        height: 300px;
+    }
+    .hero-text {
+        font-size: 1.5rem;
+    }
+}
+
+/* ================= CSS Global ================= */
+
+/* Fonte responsiva */
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Margem inferior para o body */
+body {
+    margin-bottom: 60px;
+}
+
+/* Foco em botões e inputs */
+.btn:focus, 
+.btn:active:focus, 
+.btn-link.nav-link:focus, 
+.form-control:focus, 
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* Placeholder em inputs flutuantes */
+.form-floating > .form-control-plaintext::placeholder, 
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, 
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* LAYOUT */
+body {
+    background-color: #f4f6f8;
+}
+
+/* CONTAINER PRINCIPAL */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background-color: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    padding: 20px 0;
+}
+
+/* LOGO */
+.sidebar .logo {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 30px;
+}
+
+/* MENU */
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px 24px;
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: #f3f4f6;
+    color: #111827;
+    border-left: 3px solid #2563eb;
+}
+
+/* CONTEÚDO */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* TOPO */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.user {
+    font-size: 14px;
+    color: #374151;
+}
+
+.user strong {
+    font-weight: 600;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+}
+
+.card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.card p {
+    margin-top: 8px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #111827;
+}
+/* Container para posicionar no topo */
+.login-button-container {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+}
+
+/* Estilo do botão */
+.btn-login {
+    display: inline-block;
+    padding: 10px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(90deg, #ff7f50, #ff6347); /* gradiente laranja */
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-login:hover {
+    background: linear-gradient(90deg, #ff6347, #ff4500);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+}
